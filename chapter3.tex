@@ -1,0 +1,51 @@
+\chapter{تابع توزیع تجمعی و فرمول‌های ساختاریافته}\label{ch3}
+
+\section{تعریف و شروط ریاضی تابع توزیع تجمعی}
+تابع توزیع تجمعی که با $F_X(x)$ نمایش داده می‌شود، احتمال اینکه متغیر تصادفی $X$ مقداری کمتر یا مساوی $x$ بگیرد را بیان می‌کند. در این بخش، ابتدا رابطه چگالی احتمال متغیرهای پیوسته را در رابطه \ref{eq:align_long} می‌نویسیم:
+\begin{align}
+	P(a \le X \le b) &= \int_{a}^{b} f_X(x) \, dx, \nonumber \\ 
+	&= F_X(b) - F_X(a). \label{eq:align_long}
+\end{align}
+همچنین شرط نرمالیزه بودن و انتگرال کل فضای نمونه‌ای به صورت رابطه \ref{eq:norm_integral} نمایش داده می‌شود:
+\begin{equation}
+	\int_{-\infty}^{+\infty} f_X(x) \, dx = 1. \label{eq:norm_integral}
+\end{equation}
+
+فرمول \ref{eq:cases_uniform} تابع چندضابطه‌ای است که چگالی توزیع یکنواخت پیوسته را به همراه دامنه‌های آن نشان می‌دهد:
+\begin{latin}
+	\begin{equation}
+		f_X(x) = 
+		\begin{cases} 
+			\frac{1}{b-a} & \text{if } a \le x \le b, \\
+			0 & \text{otherwise}.
+		\end{cases}
+		 \label{eq:cases_uniform}
+	\end{equation}
+\end{latin}
+
+
+تعریف تابع توزیع تجمعی متغیرهای گسسته در رابطه \ref{eq:discrete_cdf} نوشته شده است:
+\begin{equation}
+	F_X(x) = \sum_{x_i \le x} P(X = x_i). \label{eq:discrete_cdf}
+\end{equation}
+
+\section{مقایسه ویژگی‌های توابع}
+جدول \ref{table:metrics_compare} به منظور مقایسه ویژگی‌های توابع آماری طراحی گردیده است.
+
+\begin{table}[htbp]
+	\centering
+	\caption{مقایسه ویژگی‌های اساسی توابع بررسی شده در گزارش}
+	\label{table:metrics_compare}
+	\setlength{\extrarowheight}{3pt} 
+	\renewcommand{\arraystretch}{1.5} 
+	
+	\begin{tabular}{c!{\color{blue}\vrule width 2.5pt}c|c|c}
+		\hline \hline
+		\rowcolor{blue!5} \textbf{ویژگی} & \textbf{تابع چگالی احتمال} & \textbf{تابع جرم احتمال} & \textbf{تابع توزیع تجمعی} \\ \hline \hline
+		خروجی & چگالی احتمال در نقطه & احتمال در نقطه & احتمال تجمعی \\ \hline
+		\rowcolor{blue!5} نرم‌سازی & انتگرال کل = ۱ & مجموع کل = ۱ & حد در بی‌نهایت = ۱ \\ \hline
+		پیوستگی & معمولاً پیوسته & گسسته & پیوسته یا پله‌ای \\ \hline
+		
+	\end{tabular}
+	
+\end{table}

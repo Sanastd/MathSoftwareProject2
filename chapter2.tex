@@ -1,0 +1,95 @@
+\chapter{تابع چگالی احتمال و جرم احتمال}\
+
+\section{تابع چگالی احتمال برای متغیرهای پیوسته}
+برای یک متغیر تصادفی پیوسته مانند $X$، تابع چگالی احتمال، تابعی غیرمنفی است به طوری که احتمال قرار گرفتن $X$ در بازه $[a,b]$ از انتگرال آن به دست می‌آید. شرایط اساسی تابع چگالی احتمال برای متغیرهای پیوسته در فصل سوم به طور دقیق بررسی شده است.
+
+\subsection{توزیع‌های معروف پیوسته}
+\begin{itemize}
+	\item \textbf{توزیع یکنواخت پیوسته:} در این توزیع، متغیر تصادفی می‌تواند هر مقداری را در یک بازه مشخص (مثلاً از عدد $a$ تا $b$) بگیرد، اما نکته مهم این است که چگالی احتمال در تمام نقاط این بازه یکسان و ثابت است.
+	\item \textbf{توزیع نمایی:} این توزیع معمولاً برای مدل‌سازی زمان انتظار تا وقوع یک رویداد خاص به کار می‌رود و ویژگی اصلی آن، «بی‌حافظگی» است.
+\end{itemize}
+
+\section{تابع جرم احتمال متغیرهای گسسته}
+برای متغیر تصادفی گسسته، تابع چگالی احتمال را تابع جرم احتمال می‌نامند. برای متغیر $X$ با مقادیر شمارای $x_1, x_2, \dots$، مقدار تابع همواره غیرمنفی بوده و مجموع کل احتمالات برابر با یک است.
+
+\section{الگوریتم و فلوچارت محاسباتی بررسی معتبر بودن توابع}
+الگوریتم \ref{alg:pdf_check} به منظور ارزیابی شروط صحت یک تابع چگالی یا جرم احتمال ارائه شده است.
+\begin{algorithm}
+	\caption{بررسی شروط صحت تابع جرم احتمال گسسته}\label{alg:pdf_check}
+	\begin{latin} % برای چپ‌چین شدن کامل الگوریتم
+		\begin{algorithmic}[1]
+			\REQUIRE \rl{مقادیر احتمال نقاط گسسته} $p(x_i)$ \rl{برای} $i = 1$ \rl{تا} $n$.
+			\ENSURE \rl{تایید یا رد معتبر بودن تابع جرم احتمال.}
+			
+			\STATE $sum \leftarrow 0$
+			\FOR{$i = 1$ \TO $n$}
+			\IF{$p(x_i) < 0$}
+			\STATE \textbf{return} \rl{«تابع نامعتبر است (شرط غیرمنفی بودن نقض شده)»}
+			\ENDIF
+			\STATE $sum \leftarrow sum + p(x_i)$
+			\ENDFOR
+			
+			\IF{$sum = 1$}
+			\STATE \textbf{return} \rl{«تابع جرم احتمال کاملاً معتبر است»}
+			\ELSE
+			\STATE \textbf{return} \rl{«تابع نامعتبر است (شرط نرم‌سازی نقض شده)»}
+			\ENDIF
+		\end{algorithmic}
+	\end{latin}
+\end{algorithm}
+
+روند اجرای منطقی الگوریتم فوق در قالب فلوچارت شکل \ref{fig:tikz_flowchart} رسم شده است.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[node distance=1.8cm, font=\small]
+		\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2cm, minimum height=0.7cm, text centered, draw=black, fill=red!15]
+		\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2cm, minimum height=0.7cm, text centered, draw=black, fill=blue!15]
+		\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=0.7cm, text centered, draw=black, fill=orange!15]
+		\tikzstyle{decision} = [diamond, minimum width=2cm, minimum height=0.6cm, text centered, draw=black, fill=green!15]
+		\tikzstyle{arrow} = [thick,->,>=stealth]
+		
+		\node (start) [startstop] {شروع};
+		\node (input) [io, below of=start] {\rl{دریافت $p(x_i)$}};
+		\node (cond1) [decision, below of=input, yshift=-0.3cm] {\rl{آیا $p(x_i) \ge 0$؟}};
+		\node (calc) [process, below of=cond1, yshift=-0.5cm] {\rl{محاسبه $\sum p(x_i)$}};
+		\node (cond2) [decision, below of=calc, yshift=-0.3cm] {\rl{آیا مجموع = ۱؟}};
+		\node (output) [io, below of=cond2, yshift=-0.3cm] {\rl{تایید اصالت تابع}};
+		\node (error) [process, left of=cond1, xshift=-2.5cm] {\rl{اعلام خطا و خروج}};
+		\node (stop) [startstop, below of=output] {پایان};
+		
+		\draw [arrow] (start) -- (input);
+		\draw [arrow] (input) -- (cond1);
+		\draw [arrow] (cond1) -- node[anchor=east] {بله} (calc);
+		\draw [arrow] (cond1) -- node[anchor=south] {خیر} (error);
+		\draw [arrow] (calc) -- (cond2);
+		\draw [arrow] (cond2) -- node[anchor=east] {بله} (output);
+		\draw [arrow] (cond2) -| node[anchor=south, xshift=1.5cm] {خیر} (error);
+		\draw [arrow] (output) -- (stop);
+		\draw [arrow] (error) |- (stop);
+	\end{tikzpicture}
+	\caption{فلوچارت رسمی روند ارزیابی معتبر بودن توابع احتمال }
+	\label{fig:tikz_flowchart}
+\end{figure}
+
+\section{بررسی بصری توابع احتمال و نمایش زیرشکل‌ها}
+برای درک بهتر رفتار توابع، نمودار چگالی توزیع‌های معروف و جرم احتمال در قالب شکل \ref{fig:sub_figures_main} آورده شده است. زیرشکل \ref{fig:pdf_continuous} نشان‌دهنده چگالی پیوسته و زیرشکل \ref{fig:pmf_discrete} معرف توزیع پله‌ای گسسته است.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pdf_continuous.png} % نام فایل تصویر چگالی شما
+		\caption{نمودار چگالی احتمال متغیر پیوسته}
+		\label{fig:pdf_continuous}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pmf_discrete.png} % نام فایل تصویر گسسته شما
+		\caption{نمودار جرم احتمال متغیر گسسته $X$}
+		\label{fig:pmf_discrete}
+	\end{subfigure}
+	\caption{تحلیل و مقایسه هندسی توابع توزیع چگالی احتمال و جرم احتمال }
+	\label{fig:sub_figures_main}
+\end{figure}
